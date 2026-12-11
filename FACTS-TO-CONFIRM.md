@@ -32,5 +32,9 @@ Please confirm each is still true and approved for use:
 - Product copy is paraphrased from manufacturer brochures and the current site. Check specifications against current datasheets.
 - EzRay Air: check wording against NZ radiation-safety requirements before publishing.
 - Possible brochure inconsistencies to resolve: Nuewa R9 versus the "Nuewa N9" label; Vetina CS5 versus a "CS3" image label; the Valory and Duraline XD-14 PDFs look like marketing artwork rather than datasheets; the Veta 5/3 brochure is marked "Internal used only"; PM-60 Vet and the Wato range have little source material.
+- Products with no brochure text (copy is short and based on the current cass.co.nz category pages): DR 600, Mindray M9, NEOVet, SPL-HF-VET portable head, Eco3 Expert Vet, Vetus E7, Vetus M11, PM-60 Vet, Wato range, Veta Range, Veta 5 Plus. Vetus E7 and M11 fall back to "contact us for details". Supply datasheets and the copy can be expanded.
+- Maker attribution: the MyVet Ray W, EzRay and EzSensor brochures are branded Rayence / Woorien, not Vatech. The site follows the CASS sheet; confirm the maker names.
+- Confirm against datasheets: TE X20 brochure identity; EzRay Air (own tube head, versus the MyVet Ray W head noted on the current site); Minimal Vet versus Dual Vet X-MTF table and tube-head details; VetiPad M1 / M1 Plus sizes; SIUI model-to-spec mapping; uMEC12 Vet lead count (3/5-lead per brochure); Vetal 3 has no CO2 in the brochure configuration.
+- Claims deliberately left out as unverifiable or promotional: "gold standard", "revolutionary", "market leading", "industry's first", dose-reduction percentages, customer testimonials, regulatory approval notes.
 - Some Cass brochure PDFs carry personal names and file paths in their metadata. Strip metadata at source before these files are ever published.
 - No product photography yet.
