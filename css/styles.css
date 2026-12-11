@@ -340,9 +340,7 @@ html.hdr-small .logo-link img{width:150px}
 .logo-ani .lg-faint{clip-path:inset(0 41.125% 0 24%);opacity:.28}
 .logo-ani .lg-full{clip-path:inset(0 76% 0 24%);opacity:0;animation:logo-reveal 6.1s linear infinite}
 .logo-ecg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.logo-ecg .spark{fill:none;stroke-width:21;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:34 1000;stroke-dashoffset:50;opacity:0;animation:logo-spark 6.1s linear infinite;filter:drop-shadow(0 0 5px rgba(0,170,78,.9))}
-.logo-ani.on-light .spark{stroke:var(--deep)}
-.logo-ani.on-dark .spark{stroke:var(--green)}
+.logo-ecg .spark{fill:none;stroke:#7dffb0;stroke-width:15;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 1000;stroke-dashoffset:30;opacity:0;animation:logo-spark 6.1s linear infinite;filter:drop-shadow(0 0 4px #5be08f) drop-shadow(0 0 9px rgba(0,170,78,.95)) drop-shadow(0 0 16px rgba(0,170,78,.6))}
 @keyframes logo-reveal{
   0%{clip-path:inset(0 76% 0 24%);opacity:1}
   6.557%{clip-path:inset(0 76% 0 24%)}
@@ -363,11 +361,11 @@ html.hdr-small .logo-link img{width:150px}
   100%{clip-path:inset(0 41.125% 0 24%);opacity:0}
 }
 @keyframes logo-spark{
-  0%,6.557%{stroke-dashoffset:50;opacity:0}
-  6.567%{stroke-dashoffset:50;opacity:1}
-  32.787%{stroke-dashoffset:-966;opacity:1}
-  33.887%{stroke-dashoffset:-966;opacity:0}
-  100%{stroke-dashoffset:-966;opacity:0}
+  0%,6.557%{stroke-dashoffset:30;opacity:0}
+  6.567%{stroke-dashoffset:30;opacity:1}
+  32.787%{stroke-dashoffset:-998;opacity:1}
+  33.887%{stroke-dashoffset:-998;opacity:0}
+  100%{stroke-dashoffset:-998;opacity:0}
 }
 @media (prefers-reduced-motion:reduce){
   .logo-ani .lg-base{clip-path:none}
