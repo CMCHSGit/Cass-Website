@@ -318,3 +318,16 @@ html.hdr-small .logo-link img{width:150px}
 .ft-base a+a{margin-left:16px}
 @media (max-width:900px){.ft-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media (max-width:560px){.ft-in{grid-template-columns:minmax(0,1fr)}.sec{padding:64px 0}.tile{padding:32px}}
+
+/* Photography from cass.co.nz: category and page images */
+.cat-intro{margin-bottom:48px}
+.cat-intro.has-img{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center}
+@media (max-width:900px){.cat-intro.has-img{grid-template-columns:minmax(0,1fr);gap:28px}}
+.cat-fig{margin:0;border-radius:var(--radius-lg);overflow:hidden;background:var(--green-10);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center}
+.cat-fig img{width:100%;height:auto;max-height:440px;object-fit:contain;display:block;transition:transform .6s var(--ease)}
+.cat-fig:hover img{transform:scale(1.03)}
+.cat-fig.solo{margin-bottom:48px;max-width:640px}
+.cat-card .thumb{margin:-28px -28px 12px;height:190px;overflow:hidden;background:var(--green-10);border-radius:0 var(--radius-lg) 0 0}
+.cat-card .thumb img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;transition:transform .5s var(--ease)}
+.cat-card:hover .thumb img{transform:scale(1.05)}
+@media (prefers-reduced-motion:reduce){.cat-fig img,.cat-card .thumb img{transition:none}.cat-fig:hover img,.cat-card:hover .thumb img{transform:none}}

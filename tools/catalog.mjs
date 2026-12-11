@@ -9,7 +9,7 @@ import vetMonitoring from './data/vet-monitoring.mjs';
 export const AREAS = [
   {
     id: 'medical', slug: 'medical-imaging', landing: 'medical', name: 'Medical',
-    blurb: 'Enterprise imaging and viewing, point of care and general ultrasound, and digital radiography from Agfa and Mindray.',
+    blurb: 'Medical image management systems with mobile viewing, fixed and mobile digital radiography, ultrasound from Mindray, and an experienced local support team.',
     heroLead: 'Premium IT and imaging solutions from Agfa and Mindray, backed up by friendly local service and support.',
     metaDesc: 'Medical imaging IT, ultrasound and digital radiography from Agfa and Mindray, supplied and supported in New Zealand by Cass Medical.',
     groups: [
@@ -23,7 +23,7 @@ export const AREAS = [
   },
   {
     id: 'veterinary', slug: 'veterinary-imaging', landing: 'veterinary', name: 'Veterinary',
-    blurb: 'X-ray, ultrasound, CR and DR, dental imaging, monitoring, anaesthesia and endoscopy for veterinary practices.',
+    blurb: 'An imaging system in more than one in every two New Zealand veterinary practices, plus monitoring, life support, anaesthesia and endoscopy, with application specialists and engineers to help you get the most from your equipment.',
     heroLead: 'Veterinary imaging, monitoring and life support, with service and applications support from people who know the equipment.',
     metaDesc: 'Veterinary X-ray, ultrasound, CR and DR, dental imaging, monitoring, anaesthesia and endoscopy, supplied and supported in New Zealand by Cass Medical.',
     groups: [

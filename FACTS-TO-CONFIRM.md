@@ -38,3 +38,11 @@ Please confirm each is still true and approved for use:
 - Claims deliberately left out as unverifiable or promotional: "gold standard", "revolutionary", "market leading", "industry's first", dose-reduction percentages, customer testimonials, regulatory approval notes.
 - Some Cass brochure PDFs carry personal names and file paths in their metadata. Strip metadata at source before these files are ever published.
 - No product photography yet.
+
+## Content and images taken from cass.co.nz
+
+- Page wording (home welcome, about, service, area and category introductions) follows the current cass.co.nz. Unproven superlatives from the old site ("bar none", "best in the world", "world class") were left out to match the brand guidelines. Confirm that is acceptable.
+- Photos (about 40) were downloaded from cass.co.nz on 11-Dec-2026 and resized into `assets/img/cat`, `assets/img/page` and `assets/img/products`. Many are manufacturer artwork (Agfa, Mindray, Sedecal, Vatech). Confirm Cass Medical has the rights to reuse them, and swap in Cass-owned photography where possible; the brand guidelines ask for bright, authentic NZ settings rather than stock.
+- A few products borrow the photo from their category page (Agfa enterprise imaging and VNA, XERO, mobile image capture, Resona R9, DR 400, DR 600). Products with no image keep the typographic card.
+- The Vetina endoscope photo on cass.co.nz is labelled CS3 while the product is CS5, so it is used only on the category page.
+- The repository is public so management can review it. It contains no credentials, prices or brochure files.
