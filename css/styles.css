@@ -332,14 +332,46 @@ html.hdr-small .logo-link img{width:150px}
 .cat-card:hover .thumb img{transform:scale(1.05)}
 @media (prefers-reduced-motion:reduce){.cat-fig img,.cat-card .thumb img{transition:none}.cat-fig:hover img,.cat-card:hover .thumb img{transform:none}}
 
-/* Logo heartbeat: the artwork is untouched; a thin stroke travels along its ECG line, then rests between beats */
+/* Logo heartbeat (3.6 s loop). The artwork is never redrawn: the letters are the original image with the ECG section cut out,
+   the ECG section is the same image shown faint, and a second copy of it is revealed left to right as the beat travels the line.
+   Once the beat arrives the line stays fully green for 1 s (2.0 s to 3.0 s), fades back to faint, then the loop restarts. */
 .logo-ani{position:relative;display:inline-block;line-height:0;vertical-align:top}
+.logo-ani img{display:block}
+.logo-ani .lg-faint,.logo-ani .lg-full{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.logo-ani .lg-base{clip-path:polygon(0 0,24.125% 0,24.125% 100%,59.125% 100%,59.125% 0,100% 0,100% 100%,0 100%)}
+.logo-ani .lg-faint{clip-path:inset(0 40.875% 0 24.125%);opacity:.28}
+.logo-ani .lg-full{clip-path:inset(0 75.875% 0 24.125%);animation:logo-reveal 3.6s linear infinite}
 .logo-ecg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.logo-ecg path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--L) 1000;stroke-dashoffset:var(--L);animation:logo-beat 3.4s linear infinite}
-.logo-ecg .trail{--L:240;stroke-width:15;opacity:.55}
-.logo-ecg .spark{--L:34;stroke-width:21}
-.logo-ani.on-light .trail,.logo-ani.on-light .spark{stroke:var(--deep)}
-.logo-ani.on-light .spark{filter:drop-shadow(0 0 5px rgba(0,170,78,.9))}
-.logo-ani.on-dark .trail,.logo-ani.on-dark .spark{stroke:var(--green)}
-.logo-ani.on-dark .spark{filter:drop-shadow(0 0 5px rgba(0,170,78,.9))}
-@keyframes logo-beat{0%{stroke-dashoffset:var(--L)}58%{stroke-dashoffset:-1000}100%{stroke-dashoffset:-1000}}
+.logo-ecg .spark{fill:none;stroke-width:21;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:34 1000;stroke-dashoffset:34;opacity:0;animation:logo-spark 3.6s linear infinite;filter:drop-shadow(0 0 5px rgba(0,170,78,.9))}
+.logo-ani.on-light .spark{stroke:var(--deep)}
+.logo-ani.on-dark .spark{stroke:var(--green)}
+@keyframes logo-reveal{
+  0%,11.111%{clip-path:inset(0 75.875% 0 24.125%);opacity:1}
+  11.111%{clip-path:inset(0 75.875% 0 24.125%)}
+  11.639%{clip-path:inset(0 75% 0 24.125%)}
+  13.967%{clip-path:inset(0 71.125% 0 24.125%)}
+  14.188%{clip-path:inset(0 70.625% 0 24.125%)}
+  16.964%{clip-path:inset(0 65.938% 0 24.125%)}
+  19.24%{clip-path:inset(0 60.75% 0 24.125%)}
+  19.587%{clip-path:inset(0 60% 0 24.125%)}
+  21.27%{clip-path:inset(0 58.938% 0 24.125%)}
+  32.875%{clip-path:inset(0 56.25% 0 24.125%)}
+  46.765%{clip-path:inset(0 53.75% 0 24.125%)}
+  50.546%{clip-path:inset(0 52% 0 24.125%)}
+  51.031%{clip-path:inset(0 51.25% 0 24.125%)}
+  55.556%{clip-path:inset(0 40.875% 0 24.125%)}
+  83.333%{clip-path:inset(0 40.875% 0 24.125%);opacity:1}
+  97.222%{clip-path:inset(0 40.875% 0 24.125%);opacity:0}
+  100%{clip-path:inset(0 40.875% 0 24.125%);opacity:0}
+}
+@keyframes logo-spark{
+  0%{stroke-dashoffset:34;opacity:0}
+  11.111%{stroke-dashoffset:34;opacity:1}
+  55.556%{stroke-dashoffset:-966;opacity:1}
+  58%{stroke-dashoffset:-966;opacity:0}
+  100%{stroke-dashoffset:-966;opacity:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .logo-ani .lg-base{clip-path:none}
+  .logo-ani .lg-faint,.logo-ani .lg-full,.logo-ecg{display:none}
+}
