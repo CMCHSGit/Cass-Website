@@ -42,6 +42,10 @@ const heroImage = IMG_EXT.map((e) => `assets/img/hero.${e}`).find((f) => fs.exis
 
 /* ---------- The pulse: ECG graphic device from the brand guidelines ---------- */
 const PULSE_D = 'M-300 40H238L297 0L357 40H507L540 -46L580 91L613 40H1193';
+/* The logo is never redrawn: the original artwork stays as it is and a thin animated stroke runs along its ECG line
+   (path traced to the 1600 x 525 logo files; re-trace it if the logo files are replaced with a different crop). */
+const LOGO_ECG = 'M383 367 L400 358 L462 300 L470 299 L545 367 L628 368 L640 372 L657 431 L700 10 L740 515 L768 380 L780 367 L945 367';
+const logoImg = (src, w, h, tone, attrs = '') => `<span class="logo-ani ${tone}"><img src="${src}" alt="${SITE}" width="${w}" height="${h}"${attrs}><svg class="logo-ecg" viewBox="0 0 1600 525" aria-hidden="true" focusable="false"><path class="trail" pathLength="1000" d="${LOGO_ECG}"/><path class="spark" pathLength="1000" d="${LOGO_ECG}"/></svg></span>`;
 const pulse = (cls = '', style = '') => `<div class="pulse ${cls}" aria-hidden="true"${style ? ` style="${style}"` : ''}><svg viewBox="-300 -60 1493 170" preserveAspectRatio="xMidYMid slice" focusable="false"><path class="base" d="${PULSE_D}"/><path class="comet" pathLength="1000" d="${PULSE_D}"/><path class="head" pathLength="1000" d="${PULSE_D}"/></svg></div>`;
 // A patient-monitor style trace for the home hero: three beats and a grid, drawn in the brand colours.
 const MON_D = 'M0 250H60L76 236L92 250H150L164 140L180 290L192 250H300L316 236L332 250H390L404 140L420 290L432 250H540L556 236L572 250H600';
@@ -67,10 +71,9 @@ function navHtml(root, here) {
 function footerHtml(root) {
   const cols = AREAS.map((a) => `<div class="ft-col"><p class="overline">${a.name}</p>${a.groups.flatMap((g) => g.cats).map((s) => { const c = catBy(s); return `<a href="${root}${catHref(c)}">${esc(c.name)}</a>`; }).join('')}</div>`).join('');
   return `<footer class="site-footer">
-  ${pulse('on-dark live')}
   <div class="ft-in">
     <div>
-      <a href="${root}" aria-label="${SITE}, home"><img src="${root}assets/logo/cass-medical-white.png" alt="${SITE}" width="200" height="66" loading="lazy"></a>
+      <a href="${root}" aria-label="${SITE}, home">${logoImg(`${root}assets/logo/cass-medical-white.png`, 200, 66, 'on-dark', ' loading="lazy"')}</a>
       <address class="ft-addr">Cass Medical Ltd<br>6C Jack Conway Avenue<br>Manukau, Auckland 2104<br><a href="tel:${PHONE_TEL}">${PHONE}</a><br><a href="mailto:${EMAIL}">${EMAIL}</a></address>
     </div>
     ${cols}
@@ -120,7 +123,7 @@ ${ldAll.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</scr
 <div class="scroll-progress" aria-hidden="true"><i></i></div>
 <header class="site-header">
   <div class="hdr-in">
-    <a class="logo-link" href="${root}" aria-label="${SITE}, home"><img src="${root}assets/logo/cass-medical-green.png" alt="${SITE}" width="176" height="58"></a>
+    <a class="logo-link" href="${root}" aria-label="${SITE}, home">${logoImg(`${root}assets/logo/cass-medical-green.png`, 176, 58, 'on-light')}</a>
     <a class="btn hdr-cta-m" href="${root}contact/">Contact us</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span aria-hidden="true"></span></button>
     ${navHtml(root, here)}
@@ -145,7 +148,6 @@ const pages = [];
 const crumbs = (root, items) => `<nav class="crumbs" aria-label="Breadcrumb">${items.map((it, i) => (i === items.length - 1 ? `<span aria-current="page">${esc(it[0])}</span>` : `<a href="${root}${it[1]}">${esc(it[0])}</a><span class="sep" aria-hidden="true">/</span>`)).join('')}</nav>`;
 const crumbLd = (items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it[0], item: `${SITE_URL}/${it[1]}` })) });
 const pageHero = (root, items, h1, lead) => `<section class="page-hero">
-  ${pulse('live')}
   <div class="wrap">${crumbs(root, items)}<h1 class="rise">${esc(h1)}</h1>${lead ? `<p class="lead rise d1">${esc(lead)}</p>` : ''}</div>
 </section>`;
 const ctaBand = (root, h, p, btn = 'Contact us', href = 'contact/') => `<section class="cta-band">
@@ -164,7 +166,6 @@ page({
   file: '', here: '', title: SITE,
   desc: 'Cass Medical is the New Zealand-owned provider of medical and veterinary imaging technology: enterprise imaging, ultrasound, digital radiography, monitoring and more, backed by local service and support.',
   body: (root) => `<section class="hero">
-  ${pulse('live')}
   <div class="wrap">
     <div>
       <span class="overline rise"><span class="beat-dot" aria-hidden="true"></span>Proudly New Zealand owned</span>
@@ -178,8 +179,8 @@ page({
 <section class="sec">
   <div class="wrap">
     <div class="area-grid">
-      <a class="tile reveal" href="${root}medical/"><span class="overline">For hospitals and clinics</span><h2>Medical</h2><p>${esc(med.blurb)}</p><span class="more">See medical solutions <span class="arr">→</span></span>${pulse('on-dark')}</a>
-      <a class="tile alt reveal" data-d="1" href="${root}veterinary/"><span class="overline">For veterinary practices</span><h2>Veterinary</h2><p>${esc(vet.blurb)}</p><span class="more">See veterinary solutions <span class="arr">→</span></span>${pulse('on-dark')}</a>
+      <a class="tile reveal" href="${root}medical/"><span class="overline">For hospitals and clinics</span><h2>Medical</h2><p>${esc(med.blurb)}</p><span class="more">See medical solutions <span class="arr">→</span></span></a>
+      <a class="tile alt reveal" data-d="1" href="${root}veterinary/"><span class="overline">For veterinary practices</span><h2>Veterinary</h2><p>${esc(vet.blurb)}</p><span class="more">See veterinary solutions <span class="arr">→</span></span></a>
     </div>
   </div>
 </section>
@@ -201,7 +202,6 @@ page({
   </div>
 </section>
 <section class="band-deep on-dark">
-  ${pulse('on-dark live')}
   <div class="wrap"><span class="overline light reveal">Service and support</span><h2 class="display-2 reveal" data-d="1" style="color:#fff">The support you need is already here, in country.</h2><p class="reveal" data-d="2">A support team with more than 100 years of combined experience in New Zealand medical imaging, and authorised service agents for Agfa, Mindray Animal, Sedecal, Vatech and SIUI.</p><a class="btn lg light reveal" data-d="3" href="${root}service/">Service and support <span class="arr">→</span></a></div>
 </section>
 ${ctaBand(root, 'Talk to people, not at them.', 'Call or send a message for product enquiries, demonstrations and service requests.')}`,
@@ -251,7 +251,6 @@ for (const p of PRODUCTS) {
     desc: `${p.tagline} ${p.name} from ${p.maker}, supplied and supported in New Zealand by Cass Medical.`.slice(0, 158),
     ogImage: prodImage(p.slug),
     body: (root) => `<section class="page-hero">
-  ${pulse('live')}
   <div class="wrap">${crumbs(root, [['Home', ''], [a.name, `${a.landing}/`], [c.name, catHref(c)], [p.name, prodHref(p)]])}
     <div class="prod-hero">
       <div><span class="maker rise">${esc(p.maker)}</span><h1 class="rise d1" style="margin-top:8px">${esc(p.name)}</h1><p class="lead rise d2">${esc(p.tagline)}</p><div class="btn-row rise d3"><a class="btn lg" href="${root}contact/?topic=${encodeURIComponent('Product enquiry')}&amp;product=${encodeURIComponent(p.name)}">Enquire about ${esc(p.name)} <span class="arr">→</span></a></div></div>
