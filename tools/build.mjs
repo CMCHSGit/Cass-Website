@@ -34,6 +34,13 @@ const catHref = (c) => `${areaBy(c.area).slug}/${c.slug}/`;
 const IMG_EXT = ['jpg', 'jpeg', 'png', 'webp'];
 const findImg = (dir, name) => IMG_EXT.map((e) => `assets/img/${dir}/${name}.${e}`).find((f) => fs.existsSync(path.join(ROOT, f)));
 const catImage = (slug) => findImg('cat', slug);
+/* Pixel size of a local JPEG or PNG, read from its header, so <img> can carry width and height (stops layout shift while it loads). */
+const imgSize = (rel) => { try { const b = fs.readFileSync(path.join(ROOT, rel));
+  if (b[0] === 0x89 && b[1] === 0x50) return [b.readUInt32BE(16), b.readUInt32BE(20)];
+  if (b[0] === 0xff && b[1] === 0xd8) { let i = 2; while (i < b.length) { if (b[i] !== 0xff) { i++; continue; } const m = b[i + 1]; if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)]; i += 2 + b.readUInt16BE(i + 2); } }
+} catch {} return null; };
+/* The hero photo on a category page is the largest thing on screen: no lazy loading, no fade-in, high priority, and a reserved size. */
+const heroImg = (rel, alt, root) => { const d = imgSize(rel); return `<img src="${root}${rel}" alt="${alt}"${d ? ` width="${d[0]}" height="${d[1]}"` : ''} fetchpriority="high" decoding="async">`; };
 const pageImage = (name) => findImg('page', name);
 // Products with no photo of their own borrow the photo from their category page on cass.co.nz where that photo shows the same system.
 const BORROW = { 'agfa-enterprise-imaging': 'agfa-healthcare-enterprise-imaging', 'agfa-ei-vna': 'agfa-healthcare-enterprise-imaging', 'xero-universal-viewer': 'xero-universal-viewer', 'xero-portal': 'xero-universal-viewer', 'agfa-ei-mobile-web-capture': 'mobile-image-capture', 'resona-r9': 'general-ultrasound', 'dr-600': 'ceiling-mounted-dr', 'dr-400': 'floor-mounted-dr' };
@@ -71,7 +78,7 @@ function footerHtml(root) {
   return `<footer class="site-footer">
   <div class="ft-in">
     <div>
-      <a href="${root}" aria-label="${SITE}, home">${logoImg(`${root}assets/logo/cass-medical-white.png`, 200, 66, 'on-dark', ' loading="lazy"')}</a>
+      <a href="${root}" aria-label="${SITE}, home">${logoImg(`${root}assets/logo/cass-medical-white-w480.png`, 200, 66, 'on-dark', ' loading="lazy"')}</a>
       <address class="ft-addr">Cass Medical Ltd<br>6C Jack Conway Avenue<br>Manukau, Auckland 2104<br><a href="tel:${PHONE_TEL}">${PHONE}</a><br><a href="mailto:${EMAIL}">${EMAIL}</a></address>
     </div>
     ${cols}
@@ -109,7 +116,8 @@ ${PREVIEW ? '' : `<link rel="canonical" href="${url}">
 <link rel="apple-touch-icon" href="${root}assets/logo/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap"></noscript>
 <link rel="stylesheet" href="${root}css/styles.css?v=@@CSSV@@">
 <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js')</script>
 ${ldAll.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
@@ -121,7 +129,7 @@ ${ldAll.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</scr
 <div class="scroll-progress" aria-hidden="true"><i></i></div>
 <header class="site-header">
   <div class="hdr-in">
-    <a class="logo-link" href="${root}" aria-label="${SITE}, home">${logoImg(`${root}assets/logo/cass-medical-green.png`, 176, 58, 'on-light')}</a>
+    <a class="logo-link" href="${root}" aria-label="${SITE}, home">${logoImg(`${root}assets/logo/cass-medical-green-w480.png`, 176, 58, 'on-light')}</a>
     <a class="btn hdr-cta-m" href="${root}contact/">Contact us</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span aria-hidden="true"></span></button>
     ${navHtml(root, here)}
@@ -230,7 +238,7 @@ for (const c of CATEGORIES) {
     body: (root) => `${pageHero(root, [['Home', ''], [a.name, `${a.landing}/`], [c.name, catHref(c)]], c.name, c.short)}
 <section class="sec">
   <div class="wrap">
-    ${c.intro ? `<div class="cat-intro${catImage(c.slug) ? ' has-img' : ''}"><div class="prose reveal">${c.intro.map((t) => `<p>${esc(t)}</p>`).join('')}</div>${catImage(c.slug) ? `<figure class="cat-fig reveal" data-d="1"><img src="${root}${catImage(c.slug)}" alt="${esc(c.name)}" loading="lazy"></figure>` : ''}</div>` : (catImage(c.slug) ? `<figure class="cat-fig solo reveal"><img src="${root}${catImage(c.slug)}" alt="${esc(c.name)}" loading="lazy"></figure>` : '')}
+    ${c.intro ? `<div class="cat-intro${catImage(c.slug) ? ' has-img' : ''}"><div class="prose reveal">${c.intro.map((t) => `<p>${esc(t)}</p>`).join('')}</div>${catImage(c.slug) ? `<figure class="cat-fig">${heroImg(catImage(c.slug), esc(c.name), root)}</figure>` : ''}</div>` : (catImage(c.slug) ? `<figure class="cat-fig solo">${heroImg(catImage(c.slug), esc(c.name), root)}</figure>` : '')}
     ${c.groups.map((g) => `<div class="group">${g.title ? `<h2 class="reveal">${esc(g.title)}</h2>` : ''}${g.note ? `<p class="reveal">${esc(g.note)}</p>` : ''}<div class="card-grid">${g.products.map((s) => productCard(PRODUCTS.find((p) => p.slug === s), root)).join('')}</div></div>`).join('')}
   </div>
 </section>
