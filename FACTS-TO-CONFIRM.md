@@ -1,0 +1,36 @@
+# Facts and items to confirm before launch
+
+All content on this site was drafted with AI assistance. Under IT Policy QP33 it must be checked by the author and signed off by management before it is published.
+
+## Company claims carried over from the current cass.co.nz
+
+Please confirm each is still true and approved for use:
+
+- 100% New Zealand owned and operated.
+- "Leading New Zealand-owned provider" of medical and veterinary imaging.
+- Supplies imaging systems to more than one in every two New Zealand veterinary practices (veterinary imaging system).
+- Over a decade supplying veterinary X-ray.
+- Support team with more than 100 years of combined experience; almost all engineering or clinical.
+- Large stock of replacement parts held in Auckland.
+- Serves New Zealand and the South Pacific.
+- Authorised resellers and service agents for Agfa HealthCare, Mindray (Animal), Sedecal, Vatech / Rayence and SIUI.
+- Supports Orangutan Veterinary Aid.
+
+## Contact details
+
+- Phone 0800 66 77 80 and sales@cass.co.nz come from the current website. The brand guidelines show info@cass.co.nz and a placeholder phone number. Confirm which are correct.
+- Address: 6C Jack Conway Avenue, Manukau, Auckland 2104.
+
+## Brand assets
+
+- The logo files in `assets/logo/` were cropped from the brand guidelines PDF (raster). Replace them with the master vector or high-resolution artwork from marketing.
+- Favicon and app icon use the pulse device on Cass Green. Confirm marketing is happy with this.
+
+## Content to review
+
+- Privacy page is a draft and needs review.
+- Product copy is paraphrased from manufacturer brochures and the current site. Check specifications against current datasheets.
+- EzRay Air: check wording against NZ radiation-safety requirements before publishing.
+- Possible brochure inconsistencies to resolve: Nuewa R9 versus the "Nuewa N9" label; Vetina CS5 versus a "CS3" image label; the Valory and Duraline XD-14 PDFs look like marketing artwork rather than datasheets; the Veta 5/3 brochure is marked "Internal used only"; PM-60 Vet and the Wato range have little source material.
+- Some Cass brochure PDFs carry personal names and file paths in their metadata. Strip metadata at source before these files are ever published.
+- No product photography yet.
