@@ -41,10 +41,12 @@ const prodImage = (slug) => findImg('products', slug) || (BORROW[slug] && catIma
 
 /* ---------- The pulse: ECG graphic device from the brand guidelines ---------- */
 const PULSE_D = 'M-300 40H238L297 0L357 40H507L540 -46L580 91L613 40H1193';
-/* The logo is never redrawn: the original artwork stays as it is and a thin animated stroke runs along its ECG line
-   (path traced to the 1600 x 525 logo files; re-trace it if the logo files are replaced with a different crop). */
+/* The logo is never redrawn: the original artwork stays as it is. The ECG section fades in along the line as the beat passes.
+   Set LOGO_DOT to true to bring back the dark green dot that rides the front of the beat (path traced to the 1600 x 525 logo files). */
+const LOGO_DOT = false;
 const LOGO_ECG = 'M383 367 L400 358 L462 300 L470 299 L545 367 L628 368 L640 372 L657 431 L700 10 L740 515 L768 380 L780 367 L942 367';
-const logoImg = (src, w, h, tone, attrs = '') => `<span class="logo-ani ${tone}"><img class="lg-base" src="${src}" alt="${SITE}" width="${w}" height="${h}"${attrs}><img class="lg-faint" src="${src}" alt="" aria-hidden="true"${attrs}><img class="lg-full" src="${src}" alt="" aria-hidden="true"${attrs}><svg class="logo-ecg" viewBox="0 0 1600 525" aria-hidden="true" focusable="false"><path class="spark" pathLength="1000" d="${LOGO_ECG}"/></svg></span>`;
+const logoDot = LOGO_DOT ? `<svg class="logo-ecg" viewBox="0 0 1600 525" aria-hidden="true" focusable="false"><path class="spark" pathLength="1000" d="${LOGO_ECG}"/></svg>` : '';
+const logoImg = (src, w, h, tone, attrs = '') => `<span class="logo-ani ${tone}"><img class="lg-base" src="${src}" alt="${SITE}" width="${w}" height="${h}"${attrs}><img class="lg-faint" src="${src}" alt="" aria-hidden="true"${attrs}><img class="lg-full" src="${src}" alt="" aria-hidden="true"${attrs}>${logoDot}</span>`;
 const pulse = (cls = '', style = '') => `<div class="pulse ${cls}" aria-hidden="true"${style ? ` style="${style}"` : ''}><svg viewBox="-300 -60 1493 170" preserveAspectRatio="xMidYMid slice" focusable="false"><path class="base" d="${PULSE_D}"/><path class="comet" pathLength="1000" d="${PULSE_D}"/><path class="head" pathLength="1000" d="${PULSE_D}"/></svg></div>`;
 
 /* ---------- Layout pieces ---------- */
