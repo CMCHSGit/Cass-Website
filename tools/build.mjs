@@ -114,10 +114,8 @@ ${PREVIEW ? '' : `<link rel="canonical" href="${url}">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/png" href="${root}assets/logo/favicon.png">
 <link rel="apple-touch-icon" href="${root}assets/logo/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap"></noscript>
+<link rel="preload" href="${root}assets/fonts/comfortaa-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${root}assets/fonts/sourcesans3-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}css/styles.css?v=@@CSSV@@">
 <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js')</script>
 ${ldAll.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
@@ -129,7 +127,7 @@ ${ldAll.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</scr
 <div class="scroll-progress" aria-hidden="true"><i></i></div>
 <header class="site-header">
   <div class="hdr-in">
-    <a class="logo-link" href="${root}" aria-label="${SITE}, home">${logoImg(`${root}assets/logo/cass-medical-green-w480.png`, 176, 58, 'on-light')}</a>
+    <a class="logo-link" href="${root}" aria-label="${SITE}, home">${logoImg(`${root}assets/logo/cass-medical-green-w480.png`, 176, 58, 'on-light', ` srcset="${root}assets/logo/cass-medical-green-w240.png 240w, ${root}assets/logo/cass-medical-green-w480.png 480w" sizes="(max-width: 900px) 136px, 176px"`)}</a>
     <a class="btn hdr-cta-m" href="${root}contact/">Contact us</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span aria-hidden="true"></span></button>
     ${navHtml(root, here)}
@@ -348,7 +346,7 @@ page({
 <p><em>This statement is a draft for review by Cass Medical before launch.</em></p>
 <h2>What this website collects</h2><p>This website does not use advertising or analytics cookies and does not track you across other sites. If you send us a message through the contact form, your email app opens with your message ready to send to ${EMAIL}. We receive what you choose to put in the message, which may include your name, organisation, email address and phone number.</p>
 <h2>How we use it</h2><p>We use the details you give us to reply to your enquiry, arrange a demonstration or service visit, and manage our relationship with you. We do not sell personal information.</p>
-<h2>Fonts</h2><p>The site loads its typefaces (Comfortaa and Source Sans 3) from Google Fonts. Google receives your IP address when the fonts load.</p>
+<h2>Fonts</h2><p>The site serves its typefaces (Comfortaa and Source Sans 3) itself, so loading them does not send your IP address to a third party.</p>
 <h2>Patient information</h2><p>Please do not send us patient information through this website or by email. If a service request needs a log file or a screenshot, remove names, NHI numbers, dates of birth and addresses first.</p>
 <h2>Your rights</h2><p>Under the Privacy Act 2020 you can ask to see, or correct, the personal information we hold about you. Contact us on <a href="mailto:${EMAIL}">${EMAIL}</a> or ${PHONE}.</p>
 </div></section>`,

@@ -1,0 +1,10 @@
+Fonts used by the Cass Medical website, served from this folder.
+
+Comfortaa        Copyright 2011 The Comfortaa Project Authors (https://github.com/googlefonts/comfortaa)
+Source Sans 3    Copyright 2010-2020 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'
+
+Both are licensed under the SIL Open Font License, Version 1.1, which allows use, embedding and redistribution
+on a website. The full licence text is at https://openfontlicense.org
+
+The .woff2 files are the Latin and Latin Extended subsets of the variable fonts as published through Google Fonts
+(fonts.google.com/specimen/Comfortaa and fonts.google.com/specimen/Source+Sans+3), unchanged.
