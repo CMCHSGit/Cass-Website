@@ -48,3 +48,9 @@ Without a photo, products show a typographic card with the pulse device.
 - NZ English spelling, metric units.
 
 See `FACTS-TO-CONFIRM.md` for the claims and details that need sign-off before launch.
+
+## Preview and launch builds
+
+`node tools/build.mjs` makes the **preview** build: every page is `noindex, nofollow`, `robots.txt` disallows crawling, and there is no sitemap or canonical link. It is meant for the GitHub Pages review copy and works under the `/Cass-Website/` sub-path.
+
+For launch on www.cass.co.nz, run `CASS_LIVE=1 node tools/build.mjs` (PowerShell: `$env:CASS_LIVE=1; node tools/build.mjs`). That adds canonical links, the sitemap and a crawlable `robots.txt`. Set `SITE_BASE=/` if the site is served from the root of its host.

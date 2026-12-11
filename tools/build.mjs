@@ -13,6 +13,11 @@ const PHONE_TEL = '0800667780';
 const EMAIL = 'sales@cass.co.nz';
 // Public address, no trailing slash. Drives canonical links, og:url, the sitemap and organisation data.
 const SITE_URL = 'https://www.cass.co.nz';
+// Preview mode is the default: every page is marked noindex, robots.txt disallows crawling, and there are no
+// canonical links or sitemap pointing at www.cass.co.nz. Run `CASS_LIVE=1 node tools/build.mjs` for the launch build.
+const PREVIEW = process.env.CASS_LIVE !== '1';
+// Where the preview is hosted (GitHub Pages project site). Only the 404 page needs it, because it uses root-absolute links.
+const PREVIEW_BASE = process.env.SITE_BASE || '/Cass-Website/';
 // Enquiries: leave empty to open the visitor's email app addressed to EMAIL. Set to a form-handling endpoint once one exists.
 const FORM_ENDPOINT = '';
 
@@ -89,14 +94,15 @@ function page({ file, title, desc, body, here = file, ogImage, ld = [], noindex 
 <title>${esc(t)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="theme-color" content="#00AA4E">
-${noindex ? '<meta name="robots" content="noindex">\n' : ''}<meta property="og:type" content="website">
+${noindex || PREVIEW ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<meta property="og:type" content="website">
 <meta property="og:site_name" content="${SITE}">
 <meta property="og:locale" content="en_NZ">
 <meta property="og:title" content="${esc(t)}">
 <meta property="og:description" content="${esc(desc)}">
-<link rel="canonical" href="${url}">
+${PREVIEW ? '' : `<link rel="canonical" href="${url}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE_URL}/${ogImage || 'assets/logo/cass-medical-green.png'}">
+`}
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/png" href="${root}assets/logo/favicon.png">
 <link rel="apple-touch-icon" href="${root}assets/logo/apple-touch-icon.png">
@@ -365,7 +371,10 @@ page({
 {
   const dir = path.join(ROOT, '404.html__');
   const f = path.join(dir, 'index.html');
-  let h = fs.readFileSync(f, 'utf8').replace(/(href|src)="(\.\.\/)+/g, '$1="/').replace(/(href|src)="\.\/"/g, '$1="/"');
+  const base = PREVIEW ? PREVIEW_BASE : '/';
+  let h = fs.readFileSync(f, 'utf8').replace(/(href|src)="(\.\.\/)+/g, `$1="${base}`).replace(/(href|src)="\.\/"/g, `$1="${base}"`);
+  // The 404 body links were written root-absolute above ("/medical/"); put them under the preview base too.
+  if (base !== '/') h = h.replace(/(href|src)="\/(?!\/)(?!Cass-Website\/)/g, `$1="${base}`);
   h = h.replace(/<link rel="canonical"[^>]*>\n/, '').replace(/<meta property="og:url"[^>]*>\n/, '');
   fs.writeFileSync(path.join(ROOT, '404.html'), h);
   fs.rmSync(dir, { recursive: true, force: true });
@@ -385,7 +394,8 @@ const index = [
 ];
 fs.writeFileSync(path.join(ROOT, 'search-index.json'), JSON.stringify(index));
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `  <url><loc>${SITE_URL}/${p.file}</loc></url>`).join('\n')}\n</urlset>\n`);
-fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+fs.writeFileSync(path.join(ROOT, 'robots.txt'), PREVIEW ? `User-agent: *\nDisallow: /\n` : `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+if (PREVIEW) fs.rmSync(path.join(ROOT, 'sitemap.xml'), { force: true });
 
 /* ---------- Cache-busting version stamps ---------- */
 const hash = (f) => createHash('md5').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 8);

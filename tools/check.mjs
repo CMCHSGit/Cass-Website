@@ -21,7 +21,10 @@ function walk(d) {
       const u = m[1];
       if (!u || /^(https?:|mailto:|tel:|data:)/.test(u)) continue;
       if (u.endsWith('.html')) { console.log('HTML EXTENSION', p, u); bad++; continue; }
-      let t = u.startsWith('/') ? path.join(root, u) : path.join(path.dirname(p), u);
+      // The preview 404 page links under the hosting sub-path (default /Cass-Website/); strip it to find the file.
+      const base = process.env.SITE_BASE || '/Cass-Website/';
+      const local = u.startsWith(base) ? '/' + u.slice(base.length) : u;
+      let t = u.startsWith('/') ? path.join(root, local) : path.join(path.dirname(p), u);
       if (is404 && !u.startsWith('/')) t = path.join(root, u);
       if (fs.existsSync(t) && fs.statSync(t).isDirectory()) t = path.join(t, 'index.html');
       if (!fs.existsSync(t)) { console.log('MISSING', p, u); bad++; }
