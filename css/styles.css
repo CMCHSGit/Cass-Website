@@ -329,43 +329,44 @@ html.hdr-small .logo-link img{width:150px}
 .cat-card:hover .thumb img{transform:scale(1.05)}
 @media (prefers-reduced-motion:reduce){.cat-fig img,.cat-card .thumb img{transition:none}.cat-fig:hover img,.cat-card:hover .thumb img{transform:none}}
 
-/* Logo heartbeat (5.6 s loop). The artwork is never redrawn: the letters are the original image with the ECG section cut out,
-   the ECG section is the same image shown faint, and a second copy of it is revealed left to right as the beat travels the line.
-   Rest 0.4 s, beat 1.6 s, fully green for 3 s (2.0 s to 5.0 s), fade 0.5 s, then the loop restarts. */
+/* Logo heartbeat (6.1 s loop). The artwork is never redrawn: the letters are the original image with the ECG section cut out
+   (x 384 to 942 of 1600, clear of the s and the M), the ECG section is the same image shown faint, and a second copy of it
+   is revealed left to right as the beat travels the line.
+   Rest 0.4 s, beat 1.6 s, fully green for 3 s (2.0 s to 5.0 s), fade back 1 s, short rest, then the loop restarts. */
 .logo-ani{position:relative;display:inline-block;line-height:0;vertical-align:top}
 .logo-ani img{display:block}
 .logo-ani .lg-faint,.logo-ani .lg-full{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
-.logo-ani .lg-base{clip-path:polygon(0 0,24.125% 0,24.125% 100%,59.125% 100%,59.125% 0,100% 0,100% 100%,0 100%)}
-.logo-ani .lg-faint{clip-path:inset(0 40.875% 0 24.125%);opacity:.28}
-.logo-ani .lg-full{clip-path:inset(0 75.875% 0 24.125%);opacity:0;animation:logo-reveal 5.6s linear infinite}
+.logo-ani .lg-base{clip-path:polygon(0 0,24% 0,24% 100%,58.875% 100%,58.875% 0,100% 0,100% 100%,0 100%)}
+.logo-ani .lg-faint{clip-path:inset(0 41.125% 0 24%);opacity:.28}
+.logo-ani .lg-full{clip-path:inset(0 76% 0 24%);opacity:0;animation:logo-reveal 6.1s linear infinite}
 .logo-ecg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.logo-ecg .spark{fill:none;stroke-width:21;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:34 1000;stroke-dashoffset:50;opacity:0;animation:logo-spark 5.6s linear infinite;filter:drop-shadow(0 0 5px rgba(0,170,78,.9))}
+.logo-ecg .spark{fill:none;stroke-width:21;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:34 1000;stroke-dashoffset:50;opacity:0;animation:logo-spark 6.1s linear infinite;filter:drop-shadow(0 0 5px rgba(0,170,78,.9))}
 .logo-ani.on-light .spark{stroke:var(--deep)}
 .logo-ani.on-dark .spark{stroke:var(--green)}
 @keyframes logo-reveal{
-  0%{clip-path:inset(0 75.875% 0 24.125%);opacity:1}
-  7.143%{clip-path:inset(0 75.875% 0 24.125%)}
-  7.482%{clip-path:inset(0 75% 0 24.125%)}
-  8.979%{clip-path:inset(0 71.125% 0 24.125%)}
-  9.121%{clip-path:inset(0 70.625% 0 24.125%)}
-  10.905%{clip-path:inset(0 65.938% 0 24.125%)}
-  12.368%{clip-path:inset(0 60.75% 0 24.125%)}
-  12.591%{clip-path:inset(0 60% 0 24.125%)}
-  13.674%{clip-path:inset(0 58.938% 0 24.125%)}
-  21.134%{clip-path:inset(0 56.25% 0 24.125%)}
-  30.063%{clip-path:inset(0 53.75% 0 24.125%)}
-  32.494%{clip-path:inset(0 52% 0 24.125%)}
-  32.806%{clip-path:inset(0 51.25% 0 24.125%)}
-  35.714%{clip-path:inset(0 40.875% 0 24.125%)}
-  89.286%{clip-path:inset(0 40.875% 0 24.125%);opacity:1}
-  98.214%{clip-path:inset(0 40.875% 0 24.125%);opacity:0}
-  100%{clip-path:inset(0 40.875% 0 24.125%);opacity:0}
+  0%{clip-path:inset(0 76% 0 24%);opacity:1}
+  6.557%{clip-path:inset(0 76% 0 24%)}
+  6.869%{clip-path:inset(0 75% 0 24%)}
+  8.243%{clip-path:inset(0 71.125% 0 24%)}
+  8.373%{clip-path:inset(0 70.625% 0 24%)}
+  10.011%{clip-path:inset(0 65.938% 0 24%)}
+  11.355%{clip-path:inset(0 60.75% 0 24%)}
+  11.559%{clip-path:inset(0 60% 0 24%)}
+  12.553%{clip-path:inset(0 58.938% 0 24%)}
+  19.401%{clip-path:inset(0 56.25% 0 24%)}
+  27.599%{clip-path:inset(0 53.75% 0 24%)}
+  29.83%{clip-path:inset(0 52% 0 24%)}
+  30.117%{clip-path:inset(0 51.25% 0 24%)}
+  32.787%{clip-path:inset(0 41.125% 0 24%)}
+  81.967%{clip-path:inset(0 41.125% 0 24%);opacity:1}
+  98.361%{clip-path:inset(0 41.125% 0 24%);opacity:0}
+  100%{clip-path:inset(0 41.125% 0 24%);opacity:0}
 }
 @keyframes logo-spark{
-  0%,7.143%{stroke-dashoffset:50;opacity:0}
-  7.153%{stroke-dashoffset:50;opacity:1}
-  35.714%{stroke-dashoffset:-966;opacity:1}
-  36.914%{stroke-dashoffset:-966;opacity:0}
+  0%,6.557%{stroke-dashoffset:50;opacity:0}
+  6.567%{stroke-dashoffset:50;opacity:1}
+  32.787%{stroke-dashoffset:-966;opacity:1}
+  33.887%{stroke-dashoffset:-966;opacity:0}
   100%{stroke-dashoffset:-966;opacity:0}
 }
 @media (prefers-reduced-motion:reduce){
