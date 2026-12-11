@@ -37,7 +37,6 @@ Please confirm each is still true and approved for use:
 - Confirm against datasheets: TE X20 brochure identity; EzRay Air (own tube head, versus the MyVet Ray W head noted on the current site); Minimal Vet versus Dual Vet X-MTF table and tube-head details; VetiPad M1 / M1 Plus sizes; SIUI model-to-spec mapping; uMEC12 Vet lead count (3/5-lead per brochure); Vetal 3 has no CO2 in the brochure configuration.
 - Claims deliberately left out as unverifiable or promotional: "gold standard", "revolutionary", "market leading", "industry's first", dose-reduction percentages, customer testimonials, regulatory approval notes.
 - Some Cass brochure PDFs carry personal names and file paths in their metadata. Strip metadata at source before these files are ever published.
-- No product photography yet.
 
 ## Content and images taken from cass.co.nz
 
