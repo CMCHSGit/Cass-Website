@@ -38,7 +38,6 @@ const pageImage = (name) => findImg('page', name);
 // Products with no photo of their own borrow the photo from their category page on cass.co.nz where that photo shows the same system.
 const BORROW = { 'agfa-enterprise-imaging': 'agfa-healthcare-enterprise-imaging', 'agfa-ei-vna': 'agfa-healthcare-enterprise-imaging', 'xero-universal-viewer': 'xero-universal-viewer', 'xero-portal': 'xero-universal-viewer', 'agfa-ei-mobile-web-capture': 'mobile-image-capture', 'resona-r9': 'general-ultrasound', 'dr-600': 'ceiling-mounted-dr', 'dr-400': 'floor-mounted-dr' };
 const prodImage = (slug) => findImg('products', slug) || (BORROW[slug] && catImage(BORROW[slug]));
-const heroImage = IMG_EXT.map((e) => `assets/img/hero.${e}`).find((f) => fs.existsSync(path.join(ROOT, f)));
 
 /* ---------- The pulse: ECG graphic device from the brand guidelines ---------- */
 const PULSE_D = 'M-300 40H238L297 0L357 40H507L540 -46L580 91L613 40H1193';
@@ -47,9 +46,6 @@ const PULSE_D = 'M-300 40H238L297 0L357 40H507L540 -46L580 91L613 40H1193';
 const LOGO_ECG = 'M383 367 L400 358 L462 300 L470 299 L545 367 L628 368 L640 372 L657 431 L700 10 L740 515 L768 380 L780 367 L945 367';
 const logoImg = (src, w, h, tone, attrs = '') => `<span class="logo-ani ${tone}"><img class="lg-base" src="${src}" alt="${SITE}" width="${w}" height="${h}"${attrs}><img class="lg-faint" src="${src}" alt="" aria-hidden="true"${attrs}><img class="lg-full" src="${src}" alt="" aria-hidden="true"${attrs}><svg class="logo-ecg" viewBox="0 0 1600 525" aria-hidden="true" focusable="false"><path class="spark" pathLength="1000" d="${LOGO_ECG}"/></svg></span>`;
 const pulse = (cls = '', style = '') => `<div class="pulse ${cls}" aria-hidden="true"${style ? ` style="${style}"` : ''}><svg viewBox="-300 -60 1493 170" preserveAspectRatio="xMidYMid slice" focusable="false"><path class="base" d="${PULSE_D}"/><path class="comet" pathLength="1000" d="${PULSE_D}"/><path class="head" pathLength="1000" d="${PULSE_D}"/></svg></div>`;
-// A patient-monitor style trace for the home hero: three beats and a grid, drawn in the brand colours.
-const MON_D = 'M0 250H60L76 236L92 250H150L164 140L180 290L192 250H300L316 236L332 250H390L404 140L420 290L432 250H540L556 236L572 250H600';
-const monitorArt = () => `<svg viewBox="0 0 600 450" role="img" aria-label="An animated heartbeat trace" focusable="false" style="width:100%;height:100%;display:block"><rect width="600" height="450" fill="#1D1D1B"/><g stroke="#fff" stroke-opacity=".07" stroke-width="1">${Array.from({ length: 11 }, (_, i) => `<path d="M${i * 60} 0V450"/>`).join('')}${Array.from({ length: 8 }, (_, i) => `<path d="M0 ${i * 60}H600"/>`).join('')}</g><g class="pulse live" style="position:static"><path class="base" style="stroke:#00AA4E;opacity:.22;stroke-width:3" d="${MON_D}" fill="none"/><path class="comet" style="stroke:#00AA4E;stroke-width:3;opacity:.7" pathLength="1000" d="${MON_D}"/><path class="head" style="stroke:#5be08f;stroke-width:6" pathLength="1000" d="${MON_D}"/></g><text x="36" y="410" font-family="Comfortaa,Arial,sans-serif" font-size="26" font-weight="600" fill="#CCEAD9">Technology for healthcare</text></svg>`;
 
 /* ---------- Layout pieces ---------- */
 function navHtml(root, here) {
@@ -173,7 +169,6 @@ page({
       <p class="lead rise d2">The finest image quality, for humans and our companions alike, backed by an engineering and clinical support team right here in New Zealand.</p>
       <div class="btn-row rise d3"><a class="btn lg" href="${root}medical/">Explore medical <span class="arr">→</span></a><a class="btn lg secondary" href="${root}veterinary/">Explore veterinary <span class="arr">→</span></a></div>
     </div>
-    <div class="hero-art rise d4">${heroImage ? `<img src="${root}${heroImage}" alt="">` : monitorArt()}</div>
   </div>
 </section>
 <section class="sec">

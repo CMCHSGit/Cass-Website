@@ -36,7 +36,6 @@ Never edit the generated `index.html` files by hand; the next build overwrites t
 
 Drop images in and rebuild. No code changes needed.
 
-- Home hero: `assets/img/hero.jpg` (or `.png`, `.webp`)
 - Product photo: `assets/img/products/<product-slug>.jpg` (slugs are in `tools/catalog.mjs`)
 
 Without a photo, products show a typographic card with the pulse device.
