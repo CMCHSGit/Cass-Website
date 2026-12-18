@@ -304,6 +304,33 @@ export default {
     uses: ['Veterinary intensive care', 'Acute ICU ventilation', 'Weaning of ventilated patients']
   },
 
+  'vicare-u7': {
+    tagline: 'A veterinary intensive care cabin from Mindray Animal that combines oxygen, temperature control, infusion, monitoring and video in one unit.',
+    summary: [
+      'The ViCare U7 brings environmental control, infusion therapy, patient monitoring and video surveillance into a single cabin for critically ill animals. Oxygen therapy, temperature control and fluid management help stabilise the patient, while the monitoring readings are linked to the cabin conditions so the environment can be adjusted to what the patient needs.',
+      'Wireless monitoring modules measure body temperature, heart rate, NIBP, SpO2 and ECG without cables, so staff can care for the patient from outside the cabin. An integrated camera allows remote viewing, and the unit can connect to the VetiNet CMS central monitoring system.'
+    ],
+    features: [
+      'Oxygen therapy with a fast oxygen mode and a high-concentration output for emergency patients',
+      'Oxygen supply pauses automatically when the door is opened and resumes when it closes',
+      'SpO2-linked oxygen control, with prompts to adjust the target oxygen concentration',
+      'Air conditioning, floor heating or cooling and ambient air heating for temperature control',
+      'Smart temperature prompts based on the patient’s measured body temperature',
+      'Built-in infusion pump, with fluid warming that adjusts to the infusion rate',
+      'Wireless, wearable monitoring modules with animal-specific NIBP, SpO2 and ECG algorithms',
+      'Integrated camera for surveillance without disturbing the patient',
+      'Red and white ambient lighting that switches automatically on a timer'
+    ],
+    glance: [
+      ['Maker', 'Mindray Animal'],
+      ['Type', 'Veterinary intensive care cabin'],
+      ['Environment', 'Oxygen, CO2, humidity and temperature control'],
+      ['Monitoring', 'Body temperature, heart rate, NIBP, SpO2 and ECG'],
+      ['Central monitoring', 'Connects to the VetiNet CMS']
+    ],
+    uses: ['Critically ill and post-operative patients', 'Emergency oxygen support', 'Hypothermia recovery', 'Veterinary intensive care units']
+  },
+
   'veled-range': {
     tagline: 'VeLED surgical and examination lights from Mindray Animal with high colour rendering, designed for compact veterinary clinics.',
     summary: [
