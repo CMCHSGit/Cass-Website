@@ -3,6 +3,7 @@
 // Product copy (tagline, summary, features, glance, uses) lives in tools/data/*.mjs, written from the manufacturer brochures.
 // No prices and no brochure downloads: customers contact Cass Medical for those.
 import medical from './data/medical.mjs';
+import medicalUltrasound from './data/medical-ultrasound.mjs';
 import vetImaging from './data/vet-imaging.mjs';
 import vetMonitoring from './data/vet-monitoring.mjs';
 
@@ -45,11 +46,11 @@ export const CATEGORIES = [
   { area: 'medical', slug: 'point-of-care-ultrasound', name: 'Point of Care Ultrasound',
     short: 'Point of care, reimagined: Mindray ultrasound from handheld to cart-based.',
     intro: ['Mindray’s point of care range spans entry-level touch systems through to laptop and cart-based designs, for emergency medicine, critical care and anaesthesia.'],
-    groups: [{ title: '', products: ['te-air', 'te5', 'te7', 'te9', 'te-x20'] }] },
+    groups: [{ title: '', products: ['te-air', 'te-air-e5m', 'te5', 'te7', 'te9', 'te-x20'] }] },
   { area: 'medical', slug: 'general-ultrasound', name: 'General Ultrasound',
     short: 'Mindray Resona general imaging for more accurate and efficient diagnosis.',
     intro: ['Mindray’s general imaging ultrasound brings a comprehensive set of application probes and efficient clinical tools to the departments that rely on them every day.'],
-    groups: [{ title: '', products: ['resona-r9', 'm9'] }] },
+    groups: [{ title: 'Primary care', products: ['mx3', 'mx5', 'mx7'] }, { title: 'General imaging', products: ['resona-r9', 'resona-a20', 'm9'] }] },
   { area: 'medical', slug: 'ultrasound-womens-health', name: 'Ultrasound – Women’s Health',
     short: 'Mindray ultrasound for reproduction, prenatal and intrapartum care, and postpartum pelvic floor.',
     intro: ['Mindray’s women’s health solutions cover reproduction, prenatal and intrapartum care, and postpartum pelvic floor assessment.'],
@@ -130,12 +131,17 @@ export const CATEGORIES = [
 const BASE = [
   ['agfa-enterprise-imaging', 'Agfa Enterprise Imaging', 'Agfa HealthCare', 'agfa-healthcare-enterprise-imaging'],
   ['agfa-ei-vna', 'Agfa Enterprise Imaging VNA', 'Agfa HealthCare', 'agfa-healthcare-enterprise-imaging'],
-  ['te-air', 'TE Air', 'Mindray', 'point-of-care-ultrasound'],
+  ['te-air', 'TE Air i3P', 'Mindray', 'point-of-care-ultrasound'],
+  ['te-air-e5m', 'TE Air e5M', 'Mindray', 'point-of-care-ultrasound'],
   ['te5', 'TE5', 'Mindray', 'point-of-care-ultrasound'],
   ['te7', 'TE7', 'Mindray', 'point-of-care-ultrasound'],
   ['te9', 'TE9', 'Mindray', 'point-of-care-ultrasound'],
   ['te-x20', 'TE X20', 'Mindray', 'point-of-care-ultrasound'],
+  ['mx3', 'MX3', 'Mindray', 'general-ultrasound'],
+  ['mx5', 'MX5', 'Mindray', 'general-ultrasound'],
+  ['mx7', 'MX7', 'Mindray', 'general-ultrasound'],
   ['resona-r9', 'Resona R9', 'Mindray', 'general-ultrasound'],
+  ['resona-a20', 'Resona A20', 'Mindray', 'general-ultrasound'],
   ['m9', 'M9', 'Mindray', 'general-ultrasound'],
   ['consona-n9', 'Consona N9', 'Mindray', 'ultrasound-womens-health'],
   ['nuewa-r9', 'Nuewa R9', 'Mindray', 'ultrasound-womens-health'],
@@ -188,7 +194,7 @@ const BASE = [
   ['vetina-es3', 'Vetina ES3 (flexible)', 'Mindray Animal', 'mindray-veterinary-solutions'],
 ];
 
-const DATA = { ...medical, ...vetImaging, ...vetMonitoring };
+const DATA = { ...medical, ...medicalUltrasound, ...vetImaging, ...vetMonitoring };
 export const PRODUCTS = BASE.map(([slug, name, maker, cat]) => {
   const d = DATA[slug] || {};
   return {
