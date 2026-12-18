@@ -45,3 +45,6 @@ Please confirm each is still true and approved for use:
 - A few products borrow the photo from their category page (Agfa enterprise imaging and VNA, XERO, mobile image capture, Resona R9, DR 400, DR 600). Products with no image keep the typographic card.
 - The Vetina endoscope photo on cass.co.nz is labelled CS3 while the product is CS5, so it is used only on the category page.
 - The repository is public so management can review it. It contains no credentials, prices or brochure files.
+
+## Typeface (added 18-Dec-2026)
+- The site now uses Open Sans for all text, at the owner's request (it matches the current cass.co.nz). The Cass brand guidelines specify Comfortaa (headings) and Source Sans 3 (body). Marketing should confirm the exception, or we switch back (the previous design is tagged `design-v1`).

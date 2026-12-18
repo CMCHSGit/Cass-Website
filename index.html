@@ -18,9 +18,8 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/png" href="./assets/logo/favicon.png">
 <link rel="apple-touch-icon" href="./assets/logo/apple-touch-icon.png">
-<link rel="preload" href="./assets/fonts/comfortaa-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="./assets/fonts/sourcesans3-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./css/styles.css?v=0688d9bb">
+<link rel="preload" href="./assets/fonts/opensans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./css/styles.css?v=2bd0380f">
 <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Cass Medical Ltd","url":"https://www.cass.co.nz","logo":"https://www.cass.co.nz/assets/logo/cass-medical-green.png","telephone":"+64-800-66-77-80","email":"sales@cass.co.nz","address":{"@type":"PostalAddress","streetAddress":"6C Jack Conway Avenue","addressLocality":"Manukau, Auckland","postalCode":"2104","addressCountry":"NZ"}}</script>
 <meta name="cass-form" content="">
@@ -29,6 +28,7 @@
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <div class="scroll-progress" aria-hidden="true"><i></i></div>
+<div class="util"><div class="util-in"><span>Proudly New Zealand owned and operated</span><a href="tel:0800667780"><span class="util-k">Call us</span> 0800 66 77 80</a></div></div>
 <header class="site-header">
   <div class="hdr-in">
     <a class="logo-link" href="./" aria-label="Cass Medical, home"><span class="logo-ani on-light"><img class="lg-base" src="./assets/logo/cass-medical-green-w480.png" alt="Cass Medical" width="176" height="58" srcset="./assets/logo/cass-medical-green-w240.png 240w, ./assets/logo/cass-medical-green-w480.png 480w" sizes="(max-width: 900px) 136px, 176px"><img class="lg-faint" src="./assets/logo/cass-medical-green-w480.png" alt="" aria-hidden="true" srcset="./assets/logo/cass-medical-green-w240.png 240w, ./assets/logo/cass-medical-green-w480.png 480w" sizes="(max-width: 900px) 136px, 176px"><img class="lg-full" src="./assets/logo/cass-medical-green-w480.png" alt="" aria-hidden="true" srcset="./assets/logo/cass-medical-green-w240.png 240w, ./assets/logo/cass-medical-green-w480.png 480w" sizes="(max-width: 900px) 136px, 176px"><svg class="logo-ecg" viewBox="0 0 1600 525" aria-hidden="true" focusable="false"><path class="spark" pathLength="1000" d="M383 367 L400 358 L462 300 L470 299 L545 367 L628 368 L640 372 L657 431 L700 10 L740 515 L768 380 L780 367 L942 367"/></svg></span></a>
@@ -43,48 +43,66 @@
       <a class="btn nav-contact" href="./contact/">Contact us</a>
     </nav>
   </div>
+  <div class="stripe" aria-hidden="true"><i></i><i></i><i></i></div>
 </header>
 <main id="main">
-<section class="hero">
+<section class="hero" aria-roledescription="carousel" aria-label="Featured solutions">
   <div class="wrap">
-    <div>
-      <span class="overline rise"><span class="beat-dot" aria-hidden="true"></span>Proudly New Zealand owned</span>
-      <h1 class="display-1 rise d1">Technology for healthcare, with support already here.</h1>
-      <p class="lead rise d2">The finest image quality, for humans and our companions alike, backed by an engineering and clinical support team right here in New Zealand.</p>
-      <div class="btn-row rise d3"><a class="btn lg" href="./medical/">Explore medical <span class="arr">→</span></a><a class="btn lg secondary" href="./veterinary/">Explore veterinary <span class="arr">→</span></a></div>
+    <div class="slides">
+      <div class="slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 3">
+        <div class="slide-copy"><span class="overline">Medical imaging</span><h1 class="display-1">Medical images, available wherever your clinicians are</h1><p class="lead">Agfa HealthCare enterprise imaging, mobile viewing and capture, Mindray ultrasound and digital radiography, supplied, installed and supported across New Zealand.</p><div class="btn-row"><a class="btn" href="./medical/">Explore medical solutions <span class="arr">→</span></a><a class="btn secondary" href="./contact/">Talk to a specialist</a></div></div>
+        <div class="slide-img"><img src="./assets/img/cat/agfa-healthcare-enterprise-imaging.jpg" alt="Enterprise imaging software" width="1200" height="900"></div>
+      </div><div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
+        <div class="slide-copy"><span class="overline">Veterinary imaging</span><h1 class="display-1">Imaging for veterinary practices, from <span class="nb">X-ray</span> to ultrasound</h1><p class="lead">An imaging system in more than one in every two New Zealand veterinary practices, with application specialists and engineers to help you get the most from your equipment.</p><div class="btn-row"><a class="btn" href="./veterinary/">Explore veterinary solutions <span class="arr">→</span></a><a class="btn secondary" href="./contact/">Talk to a specialist</a></div></div>
+        <div class="slide-img"><img src="./assets/img/page/vet.jpg" alt="Veterinary imaging" width="1200" height="900" loading="lazy"></div>
+      </div><div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
+        <div class="slide-copy"><span class="overline">Service and support</span><h1 class="display-1">Support that is already here, in New Zealand</h1><p class="lead">Our engineering and clinical support team is based in New Zealand, so help with your equipment is a phone call away.</p><div class="btn-row"><a class="btn" href="./service/">Explore service and support <span class="arr">→</span></a><a class="btn secondary" href="./contact/">Talk to a specialist</a></div></div>
+        <div class="slide-img"><img src="./assets/img/page/service.jpg" alt="Cass Medical service team" width="1200" height="900" loading="lazy"></div>
+      </div>
+    </div>
+    <div class="slide-ctl" aria-label="Choose a slide">
+      <button type="button" class="sc-btn" data-dir="-1" aria-label="Previous slide">←</button>
+      <button type="button" class="sc-btn" data-dir="1" aria-label="Next slide">→</button>
+      <span class="dots"><button type="button" class="dot on" data-i="0" aria-label="Show slide 1: Medical imaging"></button><button type="button" class="dot" data-i="1" aria-label="Show slide 2: Veterinary imaging"></button><button type="button" class="dot" data-i="2" aria-label="Show slide 3: Service and support"></button></span>
+      <span class="sc-count" aria-hidden="true">1 / 3</span>
     </div>
   </div>
 </section>
-<section class="sec">
+<section class="sec rule" id="why">
   <div class="wrap">
-    <div class="area-grid">
-      <a class="tile reveal" href="./medical/"><span class="overline">For hospitals and clinics</span><h2>Medical</h2><p>Medical image management systems with mobile viewing, fixed and mobile digital radiography, ultrasound from Mindray, and an experienced local support team.</p><span class="more">See medical solutions <span class="arr">→</span></span></a>
-      <a class="tile alt reveal" data-d="1" href="./veterinary/"><span class="overline">For veterinary practices</span><h2>Veterinary</h2><p>An imaging system in more than one in every two New Zealand veterinary practices, plus monitoring, life support, anaesthesia and endoscopy, with application specialists and engineers to help you get the most from your equipment.</p><span class="more">See veterinary solutions <span class="arr">→</span></span></a>
+    <div class="sec-head reveal"><span class="overline">Why Cass Medical</span><h2 class="display-2">Supplied, installed and supported in New Zealand</h2><p>Cass Medical is a leading New Zealand-owned provider of technology and solutions supporting healthcare across the country. People who know the equipment sell it, install it and look after it, here in New Zealand.</p></div>
+    <div class="stats">
+      <div class="stat reveal"><b>100%</b><h3>New Zealand owned and operated</h3><p>A local company, answerable to local customers.</p></div>
+      <div class="stat reveal" data-d="1"><b>1 in 2</b><h3>New Zealand veterinary practices</h3><p>More than one in every two practices has a Cass imaging system.</p></div>
+      <div class="stat reveal" data-d="2"><b>10+ years</b><h3>Supplying veterinary imaging</h3><p>High-quality X-ray and imaging systems for veterinary practices.</p></div>
     </div>
   </div>
 </section>
-<section class="sec"><div class="wrap prose" style="max-width:860px"><span class="overline reveal">Welcome</span><h2 class="display-2 reveal" data-d="1">Welcome to Cass Medical</h2><p class="lead reveal" data-d="2">Cass Medical is a leading New Zealand-owned provider of technology and solutions supporting healthcare across the country.</p><p class="reveal" data-d="3">Whether you are looking for the finest X-ray image quality for humans and our companions, high-end medical IT systems, veterinary imaging and monitoring, or quite simply excellent service and support, in New Zealand you have come to the right place. Please have a look around. We would love to hear from you if there is anything we can help with.</p></div></section>
-<section class="sec tint">
+<section class="sec tint" id="support">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="overline">Why Cass Medical</span><h2 class="display-2">Service first. We are measured by the support we give after the sale.</h2></div>
-    <div class="pillars">
-      <div class="pillar reveal"><h3>Proudly NZ</h3><p>100% New Zealand owned and operated. Local expertise, here when it matters.</p></div>
-      <div class="pillar reveal" data-d="1"><h3>Expert and precise</h3><p>Engineers and clinical specialists with deep technical knowledge, explained plainly and without jargon.</p></div>
-      <div class="pillar reveal" data-d="2"><h3>A reliable partner</h3><p>A large stock of replacement parts held in our Auckland office, for maximum uptime of installed systems.</p></div>
+    <div class="sec-head reveal"><span class="overline">Service and support</span><h2 class="display-2">Support after installation</h2><p>The support you need is already here, in country. Our team has more than 100 years of combined experience in New Zealand medical imaging, and we are authorised service agents for Agfa, Mindray Animal, Sedecal, Vatech and SIUI.</p></div>
+    <div class="support-grid">
+      <article class="scard reveal"><img src="./assets/img/page/service.jpg" alt="" loading="lazy" width="1200" height="600"><div><h3>Service and support</h3><p>Our engineers and application specialists are based in New Zealand, so help with your equipment is a phone call away.</p><a class="stretch" href="./service/">Service and support <span class="arr">→</span></a></div></article>
+      <article class="scard reveal" data-d="1"><img src="./assets/img/page/about.jpg" alt="" loading="lazy" width="1200" height="600"><div><h3>Applications and training</h3><p>Application specialists help your team get the most from new equipment, from the first day onwards.</p><a class="stretch" href="./contact/">Talk to a specialist <span class="arr">→</span></a></div></article>
     </div>
   </div>
 </section>
-<section class="sec">
-  <div class="wrap link-cols">
-    <div class="reveal"><p class="h-label">Medical solutions</p><ul class="rows"><li><a href="./medical-imaging/agfa-healthcare-enterprise-imaging/"><span>Agfa HealthCare Enterprise Imaging</span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="./medical-imaging/mobile-image-capture/"><span>Mobile Image Capture</span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="./medical-imaging/xero-universal-viewer/"><span>XERO Universal Viewer</span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="./medical-imaging/point-of-care-ultrasound/"><span>Point of Care Ultrasound</span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="./medical-imaging/general-ultrasound/"><span>General Ultrasound</span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="./medical-imaging/ultrasound-womens-health/"><span>Ultrasound – Women’s Health</span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="./medical-imaging/mobile-dr/"><span>Mobile DR</span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="./medical-imaging/floor-mounted-dr/"><span>Floor Mounted DR</span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="./medical-imaging/ceiling-mounted-dr/"><span>Ceiling Mounted DR</span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="./medical-imaging/detectors-and-workstation/"><span>Detectors and Workstation</span><span class="arr" aria-hidden="true">→</span></a></li></ul></div>
-    <div class="reveal" data-d="1"><p class="h-label">Veterinary solutions</p><ul class="rows"><li><a href="./veterinary-imaging/x-ray-imaging/"><span>X-Ray Imaging</span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="./veterinary-imaging/ultrasound/"><span>Ultrasound</span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="./veterinary-imaging/agfa-radiology-systems-cr-and-dr/"><span>Agfa Radiology Systems (CR &amp; DR)</span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="./veterinary-imaging/intra-oral-imaging/"><span>Intra-Oral Imaging</span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="./veterinary-imaging/monitoring-and-life-support/"><span>Monitoring &amp; Life Support</span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="./veterinary-imaging/mindray-veterinary-solutions/"><span>Mindray Veterinary Solutions</span><span class="arr" aria-hidden="true">→</span></a></li></ul></div>
+<section class="sec" id="solutions">
+  <div class="wrap">
+    <div class="sec-row reveal"><div><span class="overline">Products and solutions</span><h2 class="display-2" style="margin:0">Equipment we supply and support</h2></div><a class="btn secondary" href="./medical/">View all solutions</a></div>
+    <div class="cat-grid feat-grid"><a class="fcard reveal" data-d="0" href="./medical-imaging/agfa-healthcare-enterprise-imaging/"><div class="fimg"><img src="./assets/img/cat/agfa-healthcare-enterprise-imaging.jpg" alt="" loading="lazy" width="600" height="400"></div><div class="fbody"><span class="maker">Medical</span><h3>Agfa HealthCare Enterprise Imaging</h3><p>All your images, in a single Enterprise Imaging platform.</p><span class="stretch-t">→</span></div></a><a class="fcard reveal" data-d="1" href="./medical-imaging/general-ultrasound/"><div class="fimg"><img src="./assets/img/cat/general-ultrasound.jpg" alt="" loading="lazy" width="600" height="400"></div><div class="fbody"><span class="maker">Medical</span><h3>General Ultrasound</h3><p>Mindray Resona general imaging for more accurate and efficient diagnosis.</p><span class="stretch-t">→</span></div></a><a class="fcard reveal" data-d="2" href="./medical-imaging/point-of-care-ultrasound/"><div class="fimg"><img src="./assets/img/cat/point-of-care-ultrasound.jpg" alt="" loading="lazy" width="600" height="400"></div><div class="fbody"><span class="maker">Medical</span><h3>Point of Care Ultrasound</h3><p>Point of care, reimagined: Mindray ultrasound from handheld to cart-based.</p><span class="stretch-t">→</span></div></a><a class="fcard reveal" data-d="0" href="./medical-imaging/mobile-dr/"><div class="fimg"><img src="./assets/img/cat/mobile-dr.jpg" alt="" loading="lazy" width="600" height="400"></div><div class="fbody"><span class="maker">Medical</span><h3>Mobile DR</h3><p>Mobile DR for every budget: Agfa mobile digital radiography powered by MUSICA.</p><span class="stretch-t">→</span></div></a><a class="fcard reveal" data-d="1" href="./veterinary-imaging/x-ray-imaging/"><div class="fimg"><img src="./assets/img/cat/x-ray-imaging.jpg" alt="" loading="lazy" width="600" height="400"></div><div class="fbody"><span class="maker">Veterinary</span><h3>X-Ray Imaging</h3><p>Portable mains and battery units through to 32 kW systems with floating table-top.</p><span class="stretch-t">→</span></div></a><a class="fcard reveal" data-d="2" href="./veterinary-imaging/monitoring-and-life-support/"><div class="fimg"><img src="./assets/img/cat/monitoring-and-life-support.jpg" alt="" loading="lazy" width="600" height="400"></div><div class="fbody"><span class="maker">Veterinary</span><h3>Monitoring &amp; Life Support</h3><p>Mindray Animal monitoring, infusion pumps, anaesthetic machines and ventilation.</p><span class="stretch-t">→</span></div></a></div>
   </div>
 </section>
-<section class="band-deep on-dark">
-  <div class="wrap"><span class="overline light reveal">Service and support</span><h2 class="display-2 reveal" data-d="1" style="color:#fff">The support you need is already here, in country.</h2><p class="reveal" data-d="2">A support team with more than 100 years of combined experience in New Zealand medical imaging, and authorised service agents for Agfa, Mindray Animal, Sedecal, Vatech and SIUI.</p><a class="btn lg light reveal" data-d="3" href="./service/">Service and support <span class="arr">→</span></a></div>
+<section class="sec tint" id="range">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="overline">Browse the range</span><h2 class="display-2">Find your solution</h2></div>
+    <div class="tabs" role="group" aria-label="Choose an area"><button type="button" class="tab on" data-tab="medical" aria-pressed="true">Medical</button><button type="button" class="tab" data-tab="veterinary" aria-pressed="false">Veterinary</button></div>
+    <div class="tabpanel on" data-panel="medical"><div class="browse"><div><ul class="rows"><li><a href="./medical-imaging/agfa-healthcare-enterprise-imaging/"><span>Agfa HealthCare Enterprise Imaging</span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="./medical-imaging/mobile-image-capture/"><span>Mobile Image Capture</span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="./medical-imaging/xero-universal-viewer/"><span>XERO Universal Viewer</span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="./medical-imaging/point-of-care-ultrasound/"><span>Point of Care Ultrasound</span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="./medical-imaging/general-ultrasound/"><span>General Ultrasound</span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="./medical-imaging/ultrasound-womens-health/"><span>Ultrasound – Women’s Health</span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="./medical-imaging/mobile-dr/"><span>Mobile DR</span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="./medical-imaging/floor-mounted-dr/"><span>Floor Mounted DR</span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="./medical-imaging/ceiling-mounted-dr/"><span>Ceiling Mounted DR</span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="./medical-imaging/detectors-and-workstation/"><span>Detectors and Workstation</span><span class="arr" aria-hidden="true">→</span></a></li></ul></div><div class="browse-img"><img src="./assets/img/cat/general-ultrasound.jpg" alt="" loading="lazy" width="800" height="600"><p>Medical imaging IT, ultrasound and digital radiography for hospitals and clinics.</p></div></div></div><div class="tabpanel" data-panel="veterinary"><div class="browse"><div><ul class="rows"><li><a href="./veterinary-imaging/x-ray-imaging/"><span>X-Ray Imaging</span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="./veterinary-imaging/ultrasound/"><span>Ultrasound</span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="./veterinary-imaging/agfa-radiology-systems-cr-and-dr/"><span>Agfa Radiology Systems (CR &amp; DR)</span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="./veterinary-imaging/intra-oral-imaging/"><span>Intra-Oral Imaging</span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="./veterinary-imaging/monitoring-and-life-support/"><span>Monitoring &amp; Life Support</span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="./veterinary-imaging/mindray-veterinary-solutions/"><span>Mindray Veterinary Solutions</span><span class="arr" aria-hidden="true">→</span></a></li></ul></div><div class="browse-img"><img src="./assets/img/cat/ultrasound.jpg" alt="" loading="lazy" width="800" height="600"><p>X-ray, ultrasound, intra-oral imaging and monitoring for veterinary practices.</p></div></div></div>
+  </div>
 </section>
+<section class="sec sm partners-row" aria-label="Partners"><div class="wrap"><span class="overline" style="margin:0">Authorised reseller and service agent</span><span class="pn">Agfa HealthCare</span><span class="pn">Mindray</span><span class="pn">Sedecal</span><span class="pn">Vatech</span><span class="pn">SIUI</span></div></section>
 <section class="cta-band">
-  <div class="wrap"><div class="reveal"><h2>Talk to people, not at them.</h2><p>Call or send a message for product enquiries, demonstrations and service requests.</p></div><a class="btn lg reveal" data-d="1" href="./contact/">Contact us <span class="arr">→</span></a></div>
+  <div class="wrap"><div class="reveal"><h2>Tell us what you need to keep running.</h2><p>Talk to our team about imaging, monitoring or service. We will point you to the right person.</p></div><a class="btn lg reveal" data-d="1" href="./contact/">Talk to a specialist <span class="arr">→</span></a></div>
 </section>
 </main>
 <footer class="site-footer">
@@ -98,6 +116,6 @@
   </div>
   <div class="ft-base"><div><span>© 2026 Cass Medical Ltd. 100% New Zealand owned and operated.</span><span><a href="./privacy/">Privacy</a></span></div></div>
 </footer>
-<script src="./js/site.js?v=744b33a2" defer></script>
+<script src="./js/site.js?v=26c55e7a" defer></script>
 </body>
 </html>

@@ -27,7 +27,7 @@ Never edit the generated `index.html` files by hand; the next build overwrites t
 ## Brand rules applied
 
 - Colours: Cass Green `#00AA4E`, Deep Green `#00602B`, Signal Teal `#00A0A8` (support only), Ink `#1D1D1B`, plus the green tints and greys from the guidelines.
-- Type: Comfortaa for headings, Source Sans 3 for body text.
+- Type: Open Sans for headings and body text, served from this site (assets/fonts). Note: the Cass brand guidelines specify Comfortaa and Source Sans 3; Open Sans is used at the owner's request (it is what cass.co.nz uses today).
 - Small text and buttons use Deep Green because Cass Green on white is only about 3:1 contrast.
 - The logo is used only from the master artwork, unaltered. The animated ECG is the separate pulse device and is never applied to the logo.
 - Animation respects `prefers-reduced-motion`; every animation is switched off for those visitors. To remove an animation, delete its rule in `css/styles.css` (search for `@keyframes`).

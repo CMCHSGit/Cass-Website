@@ -86,6 +86,36 @@
     pulses.forEach(function (el) { if (!el.closest('.tile,.card')) po.observe(el); });
   }
 
+  /* ---------- Home carousel (rotates every 7 s, pauses on hover or focus, off with reduced motion) ---------- */
+  var slides = [].slice.call(doc.querySelectorAll('.slide'));
+  if (slides.length > 1) {
+    var dots = [].slice.call(doc.querySelectorAll('.slide-ctl .dot')), count = doc.querySelector('.sc-count'), cur = 0, timer = null, paused = false;
+    var show = function (n) {
+      cur = (n + slides.length) % slides.length;
+      slides.forEach(function (s, i) { s.classList.toggle('is-active', i === cur); });
+      dots.forEach(function (d, i) { d.classList.toggle('on', i === cur); d.setAttribute('aria-current', i === cur ? 'true' : 'false'); });
+      if (count) count.textContent = (cur + 1) + ' / ' + slides.length;
+    };
+    var restart = function () { clearInterval(timer); if (!reduce && !paused) timer = setInterval(function () { show(cur + 1); }, 7000); };
+    [].forEach.call(doc.querySelectorAll('.sc-btn'), function (b) { b.addEventListener('click', function () { show(cur + parseInt(b.getAttribute('data-dir'), 10)); restart(); }); });
+    dots.forEach(function (d) { d.addEventListener('click', function () { show(parseInt(d.getAttribute('data-i'), 10)); restart(); }); });
+    var hero = doc.querySelector('.hero');
+    hero.addEventListener('mouseenter', function () { paused = true; restart(); });
+    hero.addEventListener('mouseleave', function () { paused = false; restart(); });
+    hero.addEventListener('focusin', function () { paused = true; restart(); });
+    hero.addEventListener('focusout', function () { paused = false; restart(); });
+    restart();
+  }
+
+  /* ---------- Browse the range tabs ---------- */
+  var tabs = [].slice.call(doc.querySelectorAll('.tab'));
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (o) { var on = o === t; o.classList.toggle('on', on); o.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      [].forEach.call(doc.querySelectorAll('.tabpanel'), function (p) { p.classList.toggle('on', p.getAttribute('data-panel') === t.getAttribute('data-tab')); });
+    });
+  });
+
   /* ---------- Search ---------- */
   var sform = doc.getElementById('search-form');
   if (sform) {

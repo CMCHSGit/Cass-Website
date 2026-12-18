@@ -114,8 +114,7 @@ ${PREVIEW ? '' : `<link rel="canonical" href="${url}">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/png" href="${root}assets/logo/favicon.png">
 <link rel="apple-touch-icon" href="${root}assets/logo/apple-touch-icon.png">
-<link rel="preload" href="${root}assets/fonts/comfortaa-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="${root}assets/fonts/sourcesans3-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${root}assets/fonts/opensans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}css/styles.css?v=@@CSSV@@">
 <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js')</script>
 ${ldAll.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
@@ -125,6 +124,7 @@ ${ldAll.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</scr
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <div class="scroll-progress" aria-hidden="true"><i></i></div>
+<div class="util"><div class="util-in"><span>Proudly New Zealand owned and operated</span><a href="tel:${PHONE_TEL}"><span class="util-k">Call us</span> ${PHONE}</a></div></div>
 <header class="site-header">
   <div class="hdr-in">
     <a class="logo-link" href="${root}" aria-label="${SITE}, home">${logoImg(`${root}assets/logo/cass-medical-green-w480.png`, 176, 58, 'on-light', ` srcset="${root}assets/logo/cass-medical-green-w240.png 240w, ${root}assets/logo/cass-medical-green-w480.png 480w" sizes="(max-width: 900px) 136px, 176px"`)}</a>
@@ -132,6 +132,7 @@ ${ldAll.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</scr
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span aria-hidden="true"></span></button>
     ${navHtml(root, here)}
   </div>
+  <div class="stripe" aria-hidden="true"><i></i><i></i><i></i></div>
 </header>
 <main id="main">
 ${body(root)}
@@ -164,50 +165,67 @@ const ph = (p, root) => {
 const productCard = (p, root) => `<article class="card reveal"><div class="ph">${ph(p, root)}</div><div class="card-body"><span class="maker">${esc(p.maker)}</span><h3>${esc(p.name)}</h3><p>${esc(p.tagline)}</p><a class="stretch" href="${root}${prodHref(p)}">View ${esc(p.name)} <span class="arr">→</span></a></div></article>`;
 
 /* ---------- Home ---------- */
+const HERO_SLIDES = [
+  { kicker: 'Medical imaging', title: 'Medical images, available wherever your clinicians are', lead: 'Agfa HealthCare enterprise imaging, mobile viewing and capture, Mindray ultrasound and digital radiography, supplied, installed and supported across New Zealand.', cta: 'Explore medical solutions', href: 'medical/', img: 'assets/img/cat/agfa-healthcare-enterprise-imaging.jpg', alt: 'Enterprise imaging software' },
+  { kicker: 'Veterinary imaging', title: 'Imaging for veterinary practices, from X-ray to ultrasound', lead: 'An imaging system in more than one in every two New Zealand veterinary practices, with application specialists and engineers to help you get the most from your equipment.', cta: 'Explore veterinary solutions', href: 'veterinary/', img: 'assets/img/page/vet.jpg', alt: 'Veterinary imaging' },
+  { kicker: 'Service and support', title: 'Support that is already here, in New Zealand', lead: 'Our engineering and clinical support team is based in New Zealand, so help with your equipment is a phone call away.', cta: 'Explore service and support', href: 'service/', img: 'assets/img/page/service.jpg', alt: 'Cass Medical service team' },
+];
+const HOME_FEATURED = ['agfa-healthcare-enterprise-imaging', 'general-ultrasound', 'point-of-care-ultrasound', 'mobile-dr', 'x-ray-imaging', 'monitoring-and-life-support'];
 const med = areaBy('medical'), vet = areaBy('veterinary');
 const linkRows = (a, root) => `<ul class="rows">${a.groups.flatMap((g) => g.cats).map((s) => { const c = catBy(s); return `<li><a href="${root}${catHref(c)}"><span>${esc(c.name)}</span><span class="arr" aria-hidden="true">→</span></a></li>`; }).join('')}</ul>`;
 page({
   file: '', here: '', title: SITE,
   desc: 'Cass Medical is the New Zealand-owned provider of medical and veterinary imaging technology: enterprise imaging, ultrasound, digital radiography, monitoring and more, backed by local service and support.',
-  body: (root) => `<section class="hero">
+  body: (root) => `<section class="hero" aria-roledescription="carousel" aria-label="Featured solutions">
   <div class="wrap">
-    <div>
-      <span class="overline rise"><span class="beat-dot" aria-hidden="true"></span>Proudly New Zealand owned</span>
-      <h1 class="display-1 rise d1">Technology for healthcare, with support already here.</h1>
-      <p class="lead rise d2">The finest image quality, for humans and our companions alike, backed by an engineering and clinical support team right here in New Zealand.</p>
-      <div class="btn-row rise d3"><a class="btn lg" href="${root}medical/">Explore medical <span class="arr">→</span></a><a class="btn lg secondary" href="${root}veterinary/">Explore veterinary <span class="arr">→</span></a></div>
+    <div class="slides">
+      ${HERO_SLIDES.map((s, i) => `<div class="slide${i === 0 ? ' is-active' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${HERO_SLIDES.length}">
+        <div class="slide-copy"><span class="overline">${esc(s.kicker)}</span><h1 class="display-1">${esc(s.title).replace('X-ray', '<span class="nb">X-ray</span>')}</h1><p class="lead">${esc(s.lead)}</p><div class="btn-row"><a class="btn" href="${root}${s.href}">${esc(s.cta)} <span class="arr">→</span></a><a class="btn secondary" href="${root}contact/">Talk to a specialist</a></div></div>
+        <div class="slide-img"><img src="${root}${s.img}" alt="${esc(s.alt)}" width="1200" height="900"${i === 0 ? '' : ' loading="lazy"'}></div>
+      </div>`).join('')}
+    </div>
+    <div class="slide-ctl" aria-label="Choose a slide">
+      <button type="button" class="sc-btn" data-dir="-1" aria-label="Previous slide">←</button>
+      <button type="button" class="sc-btn" data-dir="1" aria-label="Next slide">→</button>
+      <span class="dots">${HERO_SLIDES.map((s, i) => `<button type="button" class="dot${i === 0 ? ' on' : ''}" data-i="${i}" aria-label="Show slide ${i + 1}: ${esc(s.kicker)}"></button>`).join('')}</span>
+      <span class="sc-count" aria-hidden="true">1 / ${HERO_SLIDES.length}</span>
     </div>
   </div>
 </section>
-<section class="sec">
+<section class="sec rule" id="why">
   <div class="wrap">
-    <div class="area-grid">
-      <a class="tile reveal" href="${root}medical/"><span class="overline">For hospitals and clinics</span><h2>Medical</h2><p>${esc(med.blurb)}</p><span class="more">See medical solutions <span class="arr">→</span></span></a>
-      <a class="tile alt reveal" data-d="1" href="${root}veterinary/"><span class="overline">For veterinary practices</span><h2>Veterinary</h2><p>${esc(vet.blurb)}</p><span class="more">See veterinary solutions <span class="arr">→</span></span></a>
+    <div class="sec-head reveal"><span class="overline">Why Cass Medical</span><h2 class="display-2">Supplied, installed and supported in New Zealand</h2><p>Cass Medical is a leading New Zealand-owned provider of technology and solutions supporting healthcare across the country. People who know the equipment sell it, install it and look after it, here in New Zealand.</p></div>
+    <div class="stats">
+      <div class="stat reveal"><b>100%</b><h3>New Zealand owned and operated</h3><p>A local company, answerable to local customers.</p></div>
+      <div class="stat reveal" data-d="1"><b>1 in 2</b><h3>New Zealand veterinary practices</h3><p>More than one in every two practices has a Cass imaging system.</p></div>
+      <div class="stat reveal" data-d="2"><b>10+ years</b><h3>Supplying veterinary imaging</h3><p>High-quality X-ray and imaging systems for veterinary practices.</p></div>
     </div>
   </div>
 </section>
-<section class="sec"><div class="wrap prose" style="max-width:860px"><span class="overline reveal">Welcome</span><h2 class="display-2 reveal" data-d="1">Welcome to Cass Medical</h2><p class="lead reveal" data-d="2">Cass Medical is a leading New Zealand-owned provider of technology and solutions supporting healthcare across the country.</p><p class="reveal" data-d="3">Whether you are looking for the finest X-ray image quality for humans and our companions, high-end medical IT systems, veterinary imaging and monitoring, or quite simply excellent service and support, in New Zealand you have come to the right place. Please have a look around. We would love to hear from you if there is anything we can help with.</p></div></section>
-<section class="sec tint">
+<section class="sec tint" id="support">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="overline">Why Cass Medical</span><h2 class="display-2">Service first. We are measured by the support we give after the sale.</h2></div>
-    <div class="pillars">
-      <div class="pillar reveal"><h3>Proudly NZ</h3><p>100% New Zealand owned and operated. Local expertise, here when it matters.</p></div>
-      <div class="pillar reveal" data-d="1"><h3>Expert and precise</h3><p>Engineers and clinical specialists with deep technical knowledge, explained plainly and without jargon.</p></div>
-      <div class="pillar reveal" data-d="2"><h3>A reliable partner</h3><p>A large stock of replacement parts held in our Auckland office, for maximum uptime of installed systems.</p></div>
+    <div class="sec-head reveal"><span class="overline">Service and support</span><h2 class="display-2">Support after installation</h2><p>The support you need is already here, in country. Our team has more than 100 years of combined experience in New Zealand medical imaging, and we are authorised service agents for Agfa, Mindray Animal, Sedecal, Vatech and SIUI.</p></div>
+    <div class="support-grid">
+      <article class="scard reveal"><img src="${root}assets/img/page/service.jpg" alt="" loading="lazy" width="1200" height="600"><div><h3>Service and support</h3><p>Our engineers and application specialists are based in New Zealand, so help with your equipment is a phone call away.</p><a class="stretch" href="${root}service/">Service and support <span class="arr">→</span></a></div></article>
+      <article class="scard reveal" data-d="1"><img src="${root}assets/img/page/about.jpg" alt="" loading="lazy" width="1200" height="600"><div><h3>Applications and training</h3><p>Application specialists help your team get the most from new equipment, from the first day onwards.</p><a class="stretch" href="${root}contact/">Talk to a specialist <span class="arr">→</span></a></div></article>
     </div>
   </div>
 </section>
-<section class="sec">
-  <div class="wrap link-cols">
-    <div class="reveal"><p class="h-label">Medical solutions</p>${linkRows(med, root)}</div>
-    <div class="reveal" data-d="1"><p class="h-label">Veterinary solutions</p>${linkRows(vet, root)}</div>
+<section class="sec" id="solutions">
+  <div class="wrap">
+    <div class="sec-row reveal"><div><span class="overline">Products and solutions</span><h2 class="display-2" style="margin:0">Equipment we supply and support</h2></div><a class="btn secondary" href="${root}medical/">View all solutions</a></div>
+    <div class="cat-grid feat-grid">${HOME_FEATURED.map((s, i) => { const c = catBy(s); const a = areaBy(c.area); const im = catImage(c.slug); return `<a class="fcard reveal" data-d="${i % 3}" href="${root}${catHref(c)}"><div class="fimg">${im ? `<img src="${root}${im}" alt="" loading="lazy" width="600" height="400">` : `<span class="ph-name">${esc(c.name)}</span>`}</div><div class="fbody"><span class="maker">${esc(a.name)}</span><h3>${esc(c.name)}</h3><p>${esc(c.short)}</p><span class="stretch-t">→</span></div></a>`; }).join('')}</div>
   </div>
 </section>
-<section class="band-deep on-dark">
-  <div class="wrap"><span class="overline light reveal">Service and support</span><h2 class="display-2 reveal" data-d="1" style="color:#fff">The support you need is already here, in country.</h2><p class="reveal" data-d="2">A support team with more than 100 years of combined experience in New Zealand medical imaging, and authorised service agents for Agfa, Mindray Animal, Sedecal, Vatech and SIUI.</p><a class="btn lg light reveal" data-d="3" href="${root}service/">Service and support <span class="arr">→</span></a></div>
+<section class="sec tint" id="range">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="overline">Browse the range</span><h2 class="display-2">Find your solution</h2></div>
+    <div class="tabs" role="group" aria-label="Choose an area"><button type="button" class="tab on" data-tab="medical" aria-pressed="true">Medical</button><button type="button" class="tab" data-tab="veterinary" aria-pressed="false">Veterinary</button></div>
+    ${[['medical', med, 'assets/img/cat/general-ultrasound.jpg', 'Medical imaging IT, ultrasound and digital radiography for hospitals and clinics.'], ['veterinary', vet, 'assets/img/cat/ultrasound.jpg', 'X-ray, ultrasound, intra-oral imaging and monitoring for veterinary practices.']].map(([id, a, img, note], i) => `<div class="tabpanel${i === 0 ? ' on' : ''}" data-panel="${id}"><div class="browse"><div>${linkRows(a, root)}</div><div class="browse-img"><img src="${root}${img}" alt="" loading="lazy" width="800" height="600"><p>${esc(note)}</p></div></div></div>`).join('')}
+  </div>
 </section>
-${ctaBand(root, 'Talk to people, not at them.', 'Call or send a message for product enquiries, demonstrations and service requests.')}`,
+<section class="sec sm partners-row" aria-label="Partners"><div class="wrap"><span class="overline" style="margin:0">Authorised reseller and service agent</span><span class="pn">Agfa HealthCare</span><span class="pn">Mindray</span><span class="pn">Sedecal</span><span class="pn">Vatech</span><span class="pn">SIUI</span></div></section>
+${ctaBand(root, 'Tell us what you need to keep running.', 'Talk to our team about imaging, monitoring or service. We will point you to the right person.', 'Talk to a specialist')}`,
 });
 
 /* ---------- Area landing pages ---------- */
@@ -346,7 +364,7 @@ page({
 <p><em>This statement is a draft for review by Cass Medical before launch.</em></p>
 <h2>What this website collects</h2><p>This website does not use advertising or analytics cookies and does not track you across other sites. If you send us a message through the contact form, your email app opens with your message ready to send to ${EMAIL}. We receive what you choose to put in the message, which may include your name, organisation, email address and phone number.</p>
 <h2>How we use it</h2><p>We use the details you give us to reply to your enquiry, arrange a demonstration or service visit, and manage our relationship with you. We do not sell personal information.</p>
-<h2>Fonts</h2><p>The site serves its typefaces (Comfortaa and Source Sans 3) itself, so loading them does not send your IP address to a third party.</p>
+<h2>Fonts</h2><p>The site serves its typefaces (Open Sans) itself, so loading it does not send your IP address to a third party.</p>
 <h2>Patient information</h2><p>Please do not send us patient information through this website or by email. If a service request needs a log file or a screenshot, remove names, NHI numbers, dates of birth and addresses first.</p>
 <h2>Your rights</h2><p>Under the Privacy Act 2020 you can ask to see, or correct, the personal information we hold about you. Contact us on <a href="mailto:${EMAIL}">${EMAIL}</a> or ${PHONE}.</p>
 </div></section>`,
